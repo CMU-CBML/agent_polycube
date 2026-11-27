@@ -1,0 +1,138 @@
+{
+ "about": "Organic route: orient_up (the model picks which way is up among 18 tilts), upright (the model picks the turn about +y that squares the part to the axes), parts (the model lists the separate parts before any grid), gridder (grid_organic, cube + THC cells, no blind holes; build shows all six axis views and the part contacts), verify. Views carry a second oblique panel from (+x, +y, +z) with +y up.",
+ "model": {
+  "kind": "openai_compatible",
+  "base_url": "http://127.0.0.1:30001/v1",
+  "name": "Qwen3.8-Flash-Next-NVFP4",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   }
+  }
+ },
+ "pipeline": [
+  "load_part",
+  "orient_up",
+  "upright",
+  "parts",
+  "gridder",
+  "verify"
+ ],
+ "stages": {
+  "load_part": {
+   "route": "organic"
+  },
+  "orient_up": {
+   "prompt": "orient_up.md",
+   "limits": {
+    "image_token_policy": {
+     "kind": "qwen_vl",
+     "patch_size": 16,
+     "merge_size": 2,
+     "min_pixels": 65536,
+     "max_pixels": 16777216
+    },
+    "context_length": 131072,
+    "image_max": 1344,
+    "max_tokens": 32768
+   }
+  },
+  "upright": {
+   "prompt": "upright.md",
+   "angles": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "limits": {
+    "image_token_policy": {
+     "kind": "qwen_vl",
+     "patch_size": 16,
+     "merge_size": 2,
+     "min_pixels": 65536,
+     "max_pixels": 16777216
+    },
+    "context_length": 131072,
+    "image_max": 1344,
+    "max_tokens": 32768
+   }
+  },
+  "parts": {
+   "prompt": "parts.md",
+   "tools": [
+    "facts",
+    "views",
+    "section"
+   ],
+   "final": true
+  },
+  "gridder": {
+   "prompt": "grid_organic.md",
+   "slots": {},
+   "attach": [],
+   "tools": [
+    "facts",
+    "views",
+    "section",
+    "create_grid",
+    "edit_grid",
+    "build",
+    "zoom"
+   ],
+   "limits": {
+    "max_steps": 40,
+    "max_tokens": 98304,
+    "image_token_policy": {
+     "kind": "qwen_vl",
+     "patch_size": 16,
+     "merge_size": 2,
+     "min_pixels": 65536,
+     "max_pixels": 16777216
+    },
+    "context_length": 204800,
+    "image_max": 1344,
+    "per_tool": {
+     "build": 8
+    },
+    "shared": {
+     "measure": {
+      "tools": [
+       "section"
+      ],
+      "max": 20,
+      "message": "you have measured the maximum number of times and the measuring budget is used up. Measuring never finishes on its own: propose something now and let the check tell you what is wrong with it."
+     }
+    }
+   },
+   "tool_options": {
+    "build": {
+     "views": "all_axes",
+     "parts": true,
+     "part_contacts": true,
+     "contact_options": true
+    },
+    "create_grid": {
+     "part_labels": true
+    },
+    "edit_grid": {
+     "part_labels": true
+    },
+    "views": {
+     "second_oblique": "+x+y+z"
+    },
+    "zoom": {
+     "max_calls": 3,
+     "min_cells": 3
+    }
+   }
+  }
+ }
+}

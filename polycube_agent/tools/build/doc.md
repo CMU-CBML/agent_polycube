@@ -1,0 +1,5 @@
+Build a saved ASCII grid by name. Returns STL-based topology, cell counts and a comparison image. Inspect the image after each build. Numbers are necessary objective checks, not visual acceptance. Hole-placement heuristics are disabled, as in the reference experiments. Changed grids need a new attempt name. Empty or malformed grids are rejected.
+
+Call only after create_grid or edit_grid reports format_valid=true. Invalid names, missing grid files and format errors are rejected before geometry work and do not consume the build quota. A format-valid grid that fails geometry checks still consumes a build. All calls remain subject to the run's step and repetition limits. Select a built candidate with <final_grid>name</final_grid>; do not retype its grid.
+
+The comparison preserves each object's own proportions (independent uniform fitting, not axis-wise stretching). Six views are arranged in two groups of three columns, with source above polycube in each group: ISO (+x,+y,+z), reverse ISO (-x,-y,-z), +z, -z, +x, +y. Inspect both sides. Differences in permitted size stretching alone do not require extra cells.

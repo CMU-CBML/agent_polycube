@@ -1,0 +1,101 @@
+{
+ "about": "Offline end-to-end check of the CAD front end with a scripted stand-in model (tests/test_smoke.py): no GPU, no server; it tests the plumbing, not the model.",
+ "model": {
+  "kind": "scripted",
+  "turns": [
+   {
+    "call": "facts"
+   },
+   {
+    "call": "views"
+   },
+   {
+    "call": "section",
+    "args": {
+     "axis": "z",
+     "frac": [
+      0.5
+     ]
+    }
+   },
+   {
+    "call": "check_height",
+    "args": {
+     "axis": "z"
+    }
+   },
+   {
+    "call": "section",
+    "args": {
+     "axis": "x",
+     "frac": [
+      0.5
+     ]
+    }
+   },
+   {
+    "call": "cut",
+    "args": {
+     "piece": "P1",
+     "axis": "z",
+     "at": 0.5
+    }
+   },
+   {
+    "call": "cut",
+    "args": {
+     "piece": "P1",
+     "axis": "z",
+     "at": 1.0
+    }
+   },
+   {
+    "say": "Done: the ring cannot be cut across its hole."
+   }
+  ]
+ },
+ "pipeline": [
+  "load_part",
+  "detect_holes",
+  "partitioner"
+ ],
+ "stages": {
+  "partitioner": {
+   "prompt": "partition.md",
+   "tools": [
+    "facts",
+    "views",
+    "section",
+    "check_height",
+    "cut",
+    "undo_cut",
+    "show_pieces"
+   ],
+   "limits": {
+    "max_steps": 10,
+    "per_tool": {
+     "facts": 3,
+     "cut": 4
+    },
+    "shared": {
+     "measure": {
+      "tools": [
+       "section",
+       "check_height"
+      ],
+      "max": 2,
+      "message": "you have measured the maximum number of times and the measuring budget is used up. Measuring never finishes on its own: propose something now and let the check tell you what is wrong with it."
+     }
+    }
+   },
+   "tool_options": {
+    "section": {
+     "list_enclosed_air": false
+    },
+    "views": {
+     "size": 240
+    }
+   }
+  }
+ }
+}

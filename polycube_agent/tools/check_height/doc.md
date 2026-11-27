@@ -1,0 +1,1 @@
+Ask whether the material's surface changes height inside one region. Give the axis and the range of the region; the answer names where the faces perpendicular to that axis sit and how far apart they are. It answers only about the range asked about, and says so when the surface there is curved and offers no flat face to measure.

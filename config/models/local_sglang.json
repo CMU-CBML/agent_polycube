@@ -1,0 +1,16 @@
+{
+ "about": "The model the paper's runs used: Qwen3.8-Flash-Next (NVFP4) served locally by SGLang (scripts/serve_qwen38_flash_next.sh). The same as the model block in cad.json and organic.json, so --model config/models/local_sglang.json changes nothing.",
+ "kind": "openai_compatible",
+ "base_url": "http://127.0.0.1:30001/v1",
+ "name": "Qwen3.8-Flash-Next-NVFP4",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  }
+ }
+}

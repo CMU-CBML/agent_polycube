@@ -1,0 +1,152 @@
+{
+ "about": "CAD route: the partitioner cuts the part into pieces; programs detect holes and list each piece's faces and heights; the gridder looks at the four teaching cards, lays out the grid, builds it and checks its own candidate in sections; verify checks topology. Views carry a second oblique panel from (+x, -y, +z), +z up.",
+ "model": {
+  "kind": "openai_compatible",
+  "base_url": "http://127.0.0.1:30001/v1",
+  "name": "Qwen3.8-Flash-Next-NVFP4",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "chat_template_kwargs": {
+    "enable_thinking": true
+   }
+  }
+ },
+ "pipeline": [
+  "load_part",
+  "partitioner",
+  "detect_holes",
+  "bridge",
+  "gridder",
+  "verify"
+ ],
+ "stages": {
+  "detect_holes": {
+   "cells": 400
+  },
+  "partitioner": {
+   "prompt": "partition.md",
+   "tools": [
+    "facts",
+    "views",
+    "section",
+    "check_height",
+    "cut",
+    "undo_cut",
+    "show_pieces"
+   ],
+   "limits": {
+    "max_steps": 40,
+    "max_tokens": 32768,
+    "image_token_policy": {
+     "kind": "qwen_vl",
+     "patch_size": 16,
+     "merge_size": 2,
+     "min_pixels": 65536,
+     "max_pixels": 16777216
+    },
+    "context_length": 131072,
+    "image_max": 1344,
+    "per_tool": {
+     "cut": 16
+    },
+    "shared": {
+     "measure": {
+      "tools": [
+       "section",
+       "check_height"
+      ],
+      "max": 20,
+      "message": "you have measured the maximum number of times and the measuring budget is used up. Measuring never finishes on its own: propose something now and let the check tell you what is wrong with it."
+     }
+    }
+   },
+   "tool_options": {
+    "section": {
+     "list_enclosed_air": false
+    },
+    "views": {
+     "second_oblique": true
+    }
+   }
+  },
+  "gridder": {
+   "prompt": "grid_cad.md",
+   "slots": {
+    "hole_table": "holes/holes.md",
+    "piece_facts": "bridge/piece_facts.md"
+   },
+   "attach": [
+    "bridge/pieces.png"
+   ],
+   "tools": [
+    "facts",
+    "views",
+    "section",
+    "check_height",
+    "create_grid",
+    "edit_grid",
+    "build",
+    "show_layout_example",
+    "candidate_section",
+    "zoom"
+   ],
+   "limits": {
+    "max_steps": 40,
+    "max_tokens": 98304,
+    "image_token_policy": {
+     "kind": "qwen_vl",
+     "patch_size": 16,
+     "merge_size": 2,
+     "min_pixels": 65536,
+     "max_pixels": 16777216
+    },
+    "context_length": 204800,
+    "image_max": 1344,
+    "per_tool": {
+     "build": 8,
+     "candidate_section": 10
+    },
+    "shared": {
+     "measure": {
+      "tools": [
+       "section",
+       "check_height"
+      ],
+      "max": 20,
+      "message": "you have measured the maximum number of times and the measuring budget is used up. Measuring never finishes on its own: propose something now and let the check tell you what is wrong with it."
+     }
+    }
+   },
+   "tool_options": {
+    "create_grid": {
+    },
+    "edit_grid": {
+    },
+    "build": {
+     "contact_options": true
+    },
+    "show_layout_example": {
+     "set": "cad_cards"
+    },
+    "candidate_section": {
+     "thc_colour": true
+    },
+    "views": {
+     "second_oblique": true
+    },
+    "zoom": {
+     "max_calls": 3,
+     "min_cells": 3
+    }
+   },
+   "preface": "Teaching-card colours identify corresponding source regions, not cell types. Build-image colours identify cell types. Apply the principle to this part; do not copy the example layout. Before your first create_grid, call show_layout_example once for each of 00, 01, 02 and 03, and keep each card's situation in mind; 00: before laying out any curved solid, round boss or disc - carry it with a rectangle of as few cells as keep its connections; do not follow the curve. 01: when deciding how a THC and any added cubes carry material and join neighbouring regions. 02: whenever a hole meets a slot, recess or another passage, compare at that joint (not at the hole's outer mouth) what each side of the hole meets in the source - a face of material turned toward the passage, or solid running straight on - with what a THC's four hexahedra would show there. 03: whenever an opening (hole, slot or pocket) lies beside a raised region (boss, hub, ledge or step), decide from the source whether surface lies between them. One card per call. After viewing a card, briefly compare the required connections with the source before choosing THC or framed empty positions. Clear measurements do not settle whether a template preserves these connections. Example dimensions and coordinates are not a layout to copy. After each build, use candidate_section to look at your own candidate at every joint and transition the cards ask about - a hole meeting a passage, an opening beside a raised region, one tier standing on another: cut along the hole or across the transition, give source_at for the source section you compare it with, and say what each side of the joint meets in both. At each hole mouth or opening, also cut across the face it opens into and check its sides one by one: where the source's face runs on past the edge, yours must run on too; where the source's face ends at the edge, yours must end there."
+  },
+  "load_part": {
+   "route": "cad"
+  }
+ }
+}

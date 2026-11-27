@@ -1,0 +1,33 @@
+{
+ "about": "Four teaching cards for the CAD gridder. Card 01 includes: a hole's width in cells need not look like the source's; choose an empty cell or a THC by what each side meets, not by width.",
+ "doc": "Shows one connection teaching card as a picture with two sentences (what to keep, what may change). 00: a curved outline is abstracted by a rectangle of cells, not fitted by steps or cut corners. 01: how a THC's own solid and added cubes carry material and join neighbouring regions. 02: a hole meeting a slot, recess or passage - what each side of the hole meets at the joint (a shoulder face or solid running straight on) decides between THC and empty cells along the whole hole. 03: an opening beside a raised region - whether surface lies between them decides between a strip of material and an opening right against it. One card per call. These are teaching examples, not measurements of the current part. Colours identify corresponding regions, not cell types. Do not copy their dimensions or coordinates.",
+ "cards": {
+  "00": {
+   "image": "00_abstract_curves.png",
+   "title": "00  Curved outlines: abstract them, do not fit them",
+   "keep": "A curved solid, a round boss or a round disc is carried by a rectangle of cells - as few cells as keep its connections. A whole curved solid with no holes or branches can be one cube; a round boss is one rectangular block on its base. Do not cut corners or build a stepped outline to follow the curve: that adds cells, corners and contacts the source does not have.",
+   "may_change": "Size and proportions may change, and round becomes square. What may not change: the holes, branches and separations, and any surface the source keeps between one feature and the next.",
+   "colours": "Colours mark regions, not cell types: purple = the curved solid or boss, grey = the plate it stands on. AVOID panels are what fitting the outline produces."
+  },
+  "01": {
+   "image": "01_thc_solid_and_interfaces.png",
+   "title": "01  THC or THC + cube: preserve the same interfaces",
+   "keep": "The purple perforated region directly meets the teal-grey region across its full side; the hole stays open.",
+   "may_change": "The purple margin may fit inside THC or extend through one or more cubes; preserve all required interfaces and air paths. A hole's width in cells need not look like the source's: an empty cell makes the hole as wide as the cell, a THC makes it half as wide with a quarter-cell ring of its own on every side. Choose by what each side of the hole meets in the source (cards 02 and 03), not by which looks closer in width - a THC beside a face the hole meets directly puts its ring between them."
+  },
+  "02": {
+   "image": "02_hole_meets_passage.png",
+   "title": "02  A hole meeting a passage: what does each side of the hole meet?",
+   "keep": "Look at the joint where the hole meets the passage, not at its outer mouth, and compare connections side by side. A THC puts one hexahedron on each side of the hole, each with an end face turned toward the passage air. In the source, does that side have a face of material turned toward the passage there (a shoulder), or does the hole's wall run straight on into the passage's, solid against solid? Left: no shoulder on any side - every hexahedron would face air where the source is solid: use empty cells from the outer mouth to the joint, no THC anywhere along it. Right: a shoulder on every side - each end face is that shoulder: THC (cubes framing an empty cell also may). If only some sides have one - e.g. a groove open on top, with the wall face standing above the hole while the floor runs on level - a THC is still wrong: its lower hexahedron would face air where the source is solid. Use empty cells there, with cubes giving the faces the source has. Then look around the hole's mouth on the face it opens into. On each side of the mouth, does that face run on past the mouth's edge, or end with it? Where it runs on, keep cells of that face beside the mouth on that side; where it ends with the edge, let the mouth's edge be that face's edge too.",
+   "may_change": "Hole shape, size and direction, and the passage's shape, may change; distance does not decide. This shows one hole meeting one passage; in a larger network keep each joint's material relation as the source has it.",
+   "colours": "One colour for material; the cut face of each cutaway is light beige, so the hole's outline at the cut reads directly. Red marks a THC ring with nothing in the source. Diagonal seams split a THC into its four hexahedra. Sections are cut along the hole axis and seen from the front."
+  },
+  "03": {
+   "image": "03_opening_beside_raised.png",
+   "title": "03  An opening beside a raised region: is there surface between them?",
+   "keep": "Look at the source between the opening's edge and the raised region's root. Surface between them, however narrow: keep that material and its connections - a cube or a THC's own solid may carry it; the cube drawn here is one way, not the only one; the opening must not touch the raised region. No surface - the opening's wall runs straight up into the raised region's face: the opening sits right against it, with no material inserted between - not a cube, and not a THC's ring either (its ring would be a strip the source does not have). Touching is not enough: where the opening lies along that face must correspond. On each side of the opening, does the raised region's face run on past the opening's edge, or end with it? Where it runs on, the raised cells run on past the opening on that side; where it ends, they end together.",
+   "may_change": "The opening may be a hole, slot or pocket, the raised region a boss, hub, ledge or step, of any shape and size. Only whether surface lies between them decides; distance does not.",
+   "colours": "Tan = source surface between the opening and the raised region, and the cell that keeps it. Orange = the raised region. Grey = the plate. Colours are regions, not cell types. The first AVOID layout equals the right-hand DO layout: the source decides. The second AVOID keeps the contact but cuts the raised region to the opening's length. Sections are seen from the front."
+  }
+ }
+}

@@ -1,0 +1,7 @@
+You will look at one organic 3D shape (an animal, a figure or a similar freeform model) before a coarse polycube is built for it. First make sure it stands the right way up.
+
+The attached sheet shows the same shape in 18 numbered ways: candidate 1 exactly as given, and 17 others turned so that a different direction points up (upside down, lying on each of its four sides, or halfway between two of these). Each candidate is drawn twice by level cameras, from the front (left picture) and from the side (right picture), at the same scale.
+
+Most shapes are stored standing the right way up already. Keep candidate 1 unless another candidate clearly stands more upright than it: the shape as given may lie on its side, its belly or back, stand upside down, or lean halfway over. A shape stands the right way up when it rests on its feet, legs or base in its ordinary pose: a two-legged figure on its two feet, a four-legged animal on its four legs, a seated figure on its seat. A shell, hump or crest on its back does not make it a four-legged animal. Seen end-on, from its front or its back, a creature standing the right way up looks mirror-symmetric: its left and right halves match and its legs reach down equally on both sides; a body rolled over to one side does not. Which way it faces does not matter here; that is settled next.
+
+Reply without tool calls: one or two sentences on why, then the number as <candidate>N</candidate>.

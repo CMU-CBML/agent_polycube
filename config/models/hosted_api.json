@@ -1,0 +1,22 @@
+{
+ "about": "Template for a hosted OpenAI-compatible API. Copy it, fill in base_url, name and the limits from your provider's documentation, export the key into the variable named in api_key_env, then run: python run.py --check-model --model config/models/YOUR_FILE.json",
+ "kind": "openai_compatible",
+ "base_url": "https://api.example.com/v1",
+ "name": "your-vision-model",
+ "api_key_env": "POLYCUBE_API_KEY",
+ "max_tokens_field": "max_tokens",
+ "send_reasoning": true,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "limits": {
+  "context_length": 128000,
+  "max_tokens": 32768,
+  "image_token_policy": {
+   "kind": "pixels",
+   "pixels_per_token": 750,
+   "per_image": 0
+  }
+ }
+}

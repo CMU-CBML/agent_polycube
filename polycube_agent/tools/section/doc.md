@@ -1,0 +1,1 @@
+Axis-aligned cross-sections of the source mesh at given fractions or world positions. Returns an image (material dark, air white, world-unit ticks) and, per section, the share of the bounding-box section that is material and the number of separate material pieces.

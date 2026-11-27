@@ -1,0 +1,1 @@
+Render the source mesh from seven viewpoints; the image is returned to you. Each panel title names the camera side; "image right"/"image up" give axis directions; a gizmo draws +x red, +y green, +z blue. A second image comes with it: depth maps of the same seven panels, brighter nearer that panel's camera, black where there is nothing.

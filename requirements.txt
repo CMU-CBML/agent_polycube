@@ -1,0 +1,4 @@
+# the agent core uses the standard library only; geometry needs these
+numpy
+scipy
+pillow

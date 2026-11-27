@@ -1,0 +1,7 @@
+# runs and their outputs never go on main; chosen results go to the experiments branch
+runs/
+*.log
+__pycache__/
+*.pyc
+.venv
+.DS_Store

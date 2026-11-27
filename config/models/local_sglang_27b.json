@@ -1,0 +1,19 @@
+{
+ "about": "Qwen3.8-27B served locally by SGLang (scripts/serve_qwen38_27b.sh), as in the runs the paper's table notes mark as 27B. Its server context is 131072, so the stages' context is capped there.",
+ "kind": "openai_compatible",
+ "base_url": "http://127.0.0.1:30000/v1",
+ "name": "Qwen3.8-27B",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "presence_penalty": 0.0,
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  }
+ },
+ "limits": {
+  "context_length": 131072
+ }
+}
