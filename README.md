@@ -12,7 +12,7 @@ the volumetric splines and IGA that follow in the paper are not part of this rep
 
 ## Two routes
 
-The route is selected manually before construction.
+The route is selected by the user before construction.
 
 ```
 mechanical-part route   config/cad.json
@@ -144,7 +144,7 @@ Cube along its axis.
 As discussed in the paper:
 
 - The final verification applies to connected solids with closed, orientable boundaries and no enclosed cavities.
-- Route selection is manual, and the mechanical-part route assumes the input's planar directions are aligned
+- Route selection requires user interaction, and the mechanical-part route assumes the part’s principal directions are aligned
   with the axes. Orientation selection chooses from a finite set of poses, so some parts may remain obscured.
 - Matching the voxel Betti number with the genus does not ensure that every local feature is resolved, and the
   hole detector may omit small holes or segments of curved or branching holes.
